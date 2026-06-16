@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neverland</title>
+    <style>
+        /* Clean up default browser padding */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', sans-serif;
+        }
+
+        /* 1. NEW: The Main Background Wrapper Layout 
+           This uses Flexbox to align the entire page content dead-center over the background image */
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Keeps items flowing from the top down */
+            align-items: center;         /* Perfectly centers all child elements horizontally */
+            
+            width: 100%;
+            min-height: 100vh; /* Forces the background to cover at least 100% of the viewport height */
+            
+            /* Background Mechanics: This acts exactly like object-fit: cover */
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW9h4fU35Nb2lGTCcT-GS1pVkWd5gqV0yegw&s');
+            background-repeat: no-repeat;
+            background-position: center center; /* Keeps the dead-center focal point of the image locked */
+            background-size: cover;             /* Scales smoothly without stretching distortion */
+            background-attachment: fixed;       /* Parallax effect: locks the image during page scroll */
+            
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 2. The structural layout anchor */
+        .banner-container {
+            position: relative;
+            width: 100%;
+            max-width: 1400px; 
+            height: 300px;     
+            margin-top: 30px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-radius: 8px; 
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3); 
+        }
+
+        /* 3. Responsive image fitting inside the banner */
+        .banner-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block;
+        }
+
+        /* 4. Dark overlay for banner text readability */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45); 
+        }
+
+        /* 5. Banner Text */
+        .banner-container h1 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); 
+            color: white;
+            text-align: center;
+            margin: 0;
+            font-size: 2.5rem;
+            width: 90%;
+            text-shadow: 2px 2px 10px rgba(41, 71, 206, 0.7);
+        }
+
+        /* 6. Centered container for search bar using Flexbox */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px; 
+            width: 100%;
+            max-width: 1400px;
+            margin-top: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 7. Input Styling */
+        input {
+            padding: 12px 20px;
+            background-color: aliceblue;
+            border: 2px solid transparent;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 400px; 
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #2947ce; 
+        }
+
+        /* 8. Button styling */
+        button {
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: white;
+            background-color: green;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            border: 2px solid green;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: yellowgreen;
+            border-color: yellowgreen;
+        }
+    </style>
+  </head>
+  <body>
+
+    <div class="page-wrapper">
+
+        <div class="banner-container">
+            <img src="https://static2.tripoto.com/media/filter/tst/img/518407/TripDocument/1534005681_plankton.jpg" alt="Magical Plankton Banner">
+            <div class="overlay"></div>
+            <h1>Have a magical experience in Neverland</h1>
+        </div>
+
+        <div class="search-container">
+            <input type="search" placeholder="lorem ipsum...">
+            <button type="submit" onclick="window.location.reload();">Go</button>
+        </div>
+
+    </div>
+
+  </body>
+</html>
